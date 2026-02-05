@@ -117,18 +117,59 @@
             box-shadow: var(--shadow-sm);
         }
 
+        .nav-wrapper {
+            position: relative;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
         .nav-inner {
             display: flex;
             gap: 4px;
             overflow-x: auto;
             scrollbar-width: none;
             -ms-overflow-style: none;
-            max-width: 1100px;
-            margin: 0 auto;
         }
 
         .nav-inner::-webkit-scrollbar {
             display: none;
+        }
+
+        /* Mobile scroll indicator */
+        .scroll-indicator {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            width: 60px;
+            background: linear-gradient(to right, transparent, var(--bg-white) 70%);
+            pointer-events: none;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 4px;
+        }
+
+        .scroll-indicator::after {
+            content: '›';
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--accent-blue);
+            animation: pulse-right 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse-right {
+            0%, 100% { transform: translateX(0); opacity: 0.6; }
+            50% { transform: translateX(4px); opacity: 1; }
+        }
+
+        @media (max-width: 768px) {
+            .scroll-indicator {
+                display: flex;
+            }
+            .scroll-indicator.hidden {
+                display: none;
+            }
         }
 
         .nav a {
@@ -241,18 +282,55 @@
         }
 
         /* Tables */
+        .table-wrapper {
+            position: relative;
+            margin: 24px 0;
+        }
+
         .table-container {
             overflow-x: auto;
-            margin: 24px 0;
             border-radius: 12px;
             border: 1px solid var(--border-light);
             box-shadow: var(--shadow-sm);
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .table-scroll-hint {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            width: 50px;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.95) 60%);
+            pointer-events: none;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 8px;
+            border-radius: 0 12px 12px 0;
+        }
+
+        .table-scroll-hint::after {
+            content: '›';
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--accent-blue);
+            animation: pulse-right 1.5s ease-in-out infinite;
+        }
+
+        @media (max-width: 768px) {
+            .table-scroll-hint {
+                display: flex;
+            }
+            .table-scroll-hint.hidden {
+                display: none;
+            }
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
-            min-width: 600px;
+            min-width: 500px;
             background: var(--bg-white);
         }
 
@@ -815,6 +893,271 @@
         .section-alt {
             background: var(--bg-light);
         }
+
+        /* ========================================
+           COMPREHENSIVE MOBILE OPTIMIZATION
+           ======================================== */
+        @media (max-width: 768px) {
+            /* Better base typography for mobile */
+            body {
+                font-size: 16px;
+                line-height: 1.7;
+            }
+
+            /* Hero mobile optimization */
+            .hero {
+                padding: 48px 16px;
+            }
+
+            .hero h1 {
+                font-size: 1.75rem;
+                line-height: 1.3;
+            }
+
+            .hero .subtitle {
+                font-size: 1rem;
+                line-height: 1.6;
+            }
+
+            .score-badge {
+                padding: 16px 20px;
+                gap: 12px;
+            }
+
+            .score-number {
+                font-size: 2.5rem;
+            }
+
+            /* Navigation mobile */
+            .nav {
+                padding: 10px 12px;
+            }
+
+            .nav a {
+                padding: 10px 14px;
+                font-size: 0.9rem;
+                min-height: 44px;
+                display: flex;
+                align-items: center;
+            }
+
+            /* Sections mobile */
+            section {
+                padding: 40px 16px;
+            }
+
+            section h2 {
+                font-size: 1.5rem;
+                margin-bottom: 10px;
+            }
+
+            section > .container > p:first-of-type {
+                font-size: 1rem;
+                margin-bottom: 24px;
+            }
+
+            section h3 {
+                font-size: 1.125rem;
+                margin: 24px 0 12px;
+            }
+
+            /* Cards mobile */
+            .concept-grid,
+            .risk-grid,
+            .budget-grid,
+            .sources-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .concept-step,
+            .risk-card,
+            .budget-card {
+                padding: 20px;
+            }
+
+            .step-number {
+                width: 32px;
+                height: 32px;
+                font-size: 0.8rem;
+            }
+
+            /* Key insight mobile */
+            .key-insight {
+                padding: 20px;
+                margin-top: 24px;
+            }
+
+            .key-insight p {
+                font-size: 1rem;
+            }
+
+            /* Tables mobile - better readability */
+            table {
+                min-width: 450px;
+                font-size: 0.9rem;
+            }
+
+            th, td {
+                padding: 12px 14px;
+            }
+
+            th {
+                font-size: 0.8rem;
+            }
+
+            /* Info/warning boxes mobile */
+            .info-box,
+            .warning-box {
+                padding: 16px;
+                margin: 20px 0;
+            }
+
+            .info-box p,
+            .warning-box p {
+                font-size: 0.95rem;
+            }
+
+            /* Comparison section mobile */
+            .comparison-grid {
+                gap: 16px;
+            }
+
+            .then-now {
+                padding: 20px;
+            }
+
+            .then-now h3 {
+                font-size: 1.1rem;
+            }
+
+            .then-now ul li {
+                padding: 10px 0;
+                font-size: 0.95rem;
+            }
+
+            /* Budget cards mobile */
+            .budget-card.recommended {
+                transform: none;
+            }
+
+            .budget-header {
+                padding: 20px;
+            }
+
+            .budget-header h3 {
+                font-size: 1.1rem;
+            }
+
+            .price {
+                font-size: 1.75rem;
+            }
+
+            .budget-body {
+                padding: 20px;
+            }
+
+            .budget-body li {
+                padding: 10px 0;
+                font-size: 0.95rem;
+            }
+
+            /* Verdict section mobile */
+            .verdict-grid {
+                gap: 16px;
+            }
+
+            .verdict-card {
+                padding: 20px;
+            }
+
+            .verdict-card h3 {
+                font-size: 1.1rem;
+            }
+
+            .verdict-card li {
+                font-size: 0.95rem;
+                padding: 8px 0;
+            }
+
+            /* Sources section mobile */
+            .source-category {
+                padding: 16px;
+            }
+
+            .source-category h4 {
+                font-size: 1rem;
+            }
+
+            .source-category li {
+                font-size: 0.9rem;
+            }
+
+            .source-category a {
+                min-height: 44px;
+                display: inline-flex;
+                align-items: center;
+            }
+
+            /* Footer mobile */
+            footer {
+                padding: 32px 16px;
+            }
+
+            footer p {
+                font-size: 0.85rem;
+            }
+
+            /* Touch-friendly improvements */
+            a, button {
+                min-height: 44px;
+            }
+
+            /* Status badges mobile */
+            .status-badge {
+                font-size: 0.75rem;
+                padding: 4px 10px;
+            }
+
+            /* Risk meter mobile */
+            .risk-meter {
+                height: 10px;
+            }
+
+            /* Ensure tap targets don't overlap */
+            .nav-inner {
+                gap: 6px;
+            }
+        }
+
+        /* Extra small screens (under 375px) */
+        @media (max-width: 374px) {
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+
+            .score-badge {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .score-label {
+                text-align: center;
+            }
+
+            table {
+                min-width: 380px;
+                font-size: 0.85rem;
+            }
+
+            th, td {
+                padding: 10px 12px;
+            }
+
+            .price {
+                font-size: 1.5rem;
+            }
+        }
     </style>
 </head>
 <body>
@@ -832,15 +1175,18 @@
 
     <!-- Navigation -->
     <nav class="nav">
-        <div class="nav-inner">
-            <a href="#concept">The Concept</a>
-            <a href="#competition">Competition</a>
-            <a href="#failed">Failed Apps</a>
-            <a href="#risks">Risks</a>
-            <a href="#timing">2026 vs 2012</a>
-            <a href="#budget">Budget Options</a>
-            <a href="#metrics">Metrics</a>
-            <a href="#verdict">Verdict</a>
+        <div class="nav-wrapper">
+            <div class="nav-inner" id="navInner">
+                <a href="#concept">The Concept</a>
+                <a href="#competition">Competition</a>
+                <a href="#failed">Failed Apps</a>
+                <a href="#risks">Risks</a>
+                <a href="#timing">2026 vs 2012</a>
+                <a href="#budget">Budget Options</a>
+                <a href="#metrics">Metrics</a>
+                <a href="#verdict">Verdict</a>
+            </div>
+            <div class="scroll-indicator" id="scrollIndicator"></div>
         </div>
     </nav>
 
@@ -885,7 +1231,7 @@
             <h2>Apps That Exist Today</h2>
             <p>These apps are trying to solve the same problem right now—your direct competition:</p>
 
-            <div class="table-container">
+            <div class="table-wrapper"><div class="table-container">
                 <table>
                     <thead>
                         <tr>
@@ -922,7 +1268,7 @@
                         </tr>
                     </tbody>
                 </table>
-            </div>
+            </div><div class="table-scroll-hint"></div></div>
 
             <div class="info-box">
                 <p><strong>Important:</strong> IceBreakr is almost exactly your idea. They exist, but they're not very popular yet. This could be good (the market is open) or bad (maybe nobody wants this).</p>
@@ -936,7 +1282,7 @@
             <h2>Apps That Tried This Before (And Failed)</h2>
             <p>Between 2012 and 2020, several apps tried to do something very similar. They all raised millions of dollars from investors. They all shut down.</p>
 
-            <div class="table-container">
+            <div class="table-wrapper"><div class="table-container">
                 <table>
                     <thead>
                         <tr>
@@ -982,7 +1328,7 @@
                         </tr>
                     </tbody>
                 </table>
-            </div>
+            </div><div class="table-scroll-hint"></div></div>
 
             <div class="warning-box">
                 <p><strong>Key Question:</strong> What do you know about this problem that Sonar, Highlight, Banjo, and IceBreakr didn't know?</p>
@@ -1201,7 +1547,7 @@
             <h2>What Investors Want to See</h2>
             <p>To be worth $20 million, investors will want to see these numbers:</p>
 
-            <div class="table-container">
+            <div class="table-wrapper"><div class="table-container">
                 <table>
                     <thead>
                         <tr>
@@ -1233,7 +1579,7 @@
                         </tr>
                     </tbody>
                 </table>
-            </div>
+            </div><div class="table-scroll-hint"></div></div>
 
             <div class="warning-box">
                 <p><strong>Reality check:</strong> These numbers are very hard to hit for social apps. Most social apps lose 80% of users in the first week.</p>
@@ -1329,5 +1675,46 @@
             <p>This is not financial or investment advice. All projections are estimates based on industry research.</p>
         </div>
     </footer>
+
+    <script>
+        // Generic scroll indicator handler
+        function setupScrollIndicator(scrollContainer, indicator) {
+            if (!scrollContainer || !indicator) return;
+
+            function checkScroll() {
+                const isAtEnd = scrollContainer.scrollLeft + scrollContainer.clientWidth >= scrollContainer.scrollWidth - 15;
+                indicator.classList.toggle('hidden', isAtEnd);
+            }
+
+            scrollContainer.addEventListener('scroll', checkScroll);
+            window.addEventListener('resize', checkScroll);
+            setTimeout(checkScroll, 100);
+        }
+
+        // Setup nav scroll indicator
+        const navInner = document.getElementById('navInner');
+        const navIndicator = document.getElementById('scrollIndicator');
+        setupScrollIndicator(navInner, navIndicator);
+
+        // Setup table scroll indicators
+        document.querySelectorAll('.table-wrapper').forEach(wrapper => {
+            const container = wrapper.querySelector('.table-container');
+            const hint = wrapper.querySelector('.table-scroll-hint');
+            setupScrollIndicator(container, hint);
+        });
+
+        // Smooth scroll for nav links
+        document.querySelectorAll('.nav a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const navHeight = document.querySelector('.nav').offsetHeight;
+                    const targetPosition = target.offsetTop - navHeight - 10;
+                    window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
 </body>
 </html>
